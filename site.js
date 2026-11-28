@@ -64,6 +64,9 @@ try { document.querySelectorAll('.yr').forEach(function(el){ el.textContent = ne
         msg.className = 'ok';
         msg.textContent = "Thanks! Your request was sent. We'll get back to you shortly. Need help now? Call " + PHONE + '.';
         form.reset();
+      } else if (d.message && /activat/i.test(d.message)) {
+        msg.className = 'err';
+        msg.textContent = 'Form setup: an activation email was sent to ' + FORM_EMAIL + '. Open it and click "Activate Form", then send again.';
       } else {
         throw new Error(d.message || 'failed');
       }
@@ -73,7 +76,7 @@ try { document.querySelectorAll('.yr').forEach(function(el){ el.textContent = ne
       var body = 'Name: ' + g('n') + '\nPhone: ' + g('p') + '\nVehicle/Equipment: ' + g('v') + '\nService: ' + g('s') + '\n\n' + g('m');
       var mail = 'mailto:' + CC_EMAIL + '?subject=' + encodeURIComponent('Service Request - ' + g('s')) + '&body=' + encodeURIComponent(body);
       msg.className = 'err';
-      msg.innerHTML = "We couldn't send your request right now. <a href=\"" + mail + "\">Tap here to email it</a> or call/text <a href=\"tel:+12156452146\">" + PHONE + '</a>.';
+      msg.innerHTML = "We couldn't send your request right now" + (err && err.message && err.message!=='failed' ? ' (' + err.message.replace(/[<>]/g,'') + ')' : '') + ". <a href=\"" + mail + "\">Tap here to email it</a> or call/text <a href=\"tel:+12156452146\">" + PHONE + '</a>.';
       if(window.console) console.warn('Form error:', err && err.message);
     })
     .finally(function(){ btn.disabled = false; btn.textContent = 'Send Request'; });
