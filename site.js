@@ -2,8 +2,8 @@
 // FORM_EMAIL: YOUR email (the web developer). FormSubmit sends a one-time
 //             "Activate Form" email here - you click it once, the client does nothing.
 // CC_EMAIL:   the client. Gets a copy of every request automatically.
-var FORM_EMAIL = 'rtawam215@gmail.com';
-var CC_EMAIL   = 'shahiid.ali@gmail.com';
+var FORM_EMAIL = 'rtawam7@yahoo.com';
+var CC_EMAIL   = 'shadieselservices@yahoo.com';
 var PHONE = '215-645-2146';
 // =============================================
 
